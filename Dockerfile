@@ -1,20 +1,19 @@
-# Use Node.js as the base
 FROM node:18
 
 # Install Ghostscript
 RUN apt-get update && apt-get install -y ghostscript
 
-# Create app directory
 WORKDIR /usr/src/app
 
-# Install app dependencies
+# Copy package files and install
 COPY package*.json ./
 RUN npm install
 
-# Bundle app source
+# Copy everything from your current directory to the container
 COPY . .
 
-# Use the PORT environment variable assigned by Render
+# Expose the port
 EXPOSE 8080
 
-CMD [ "node", "server.js" ]
+# Use 'index.js' as the entry point
+CMD [ "node", "index.js" ]
